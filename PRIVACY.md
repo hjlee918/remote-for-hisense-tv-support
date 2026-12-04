@@ -11,19 +11,20 @@ The plugin does not collect, sell, or share personal data, and it sends nothing 
 
 The plugin saves the following in Stream Deck's settings on your computer:
 
-- Each TV you paired: its name, model, IP address, network (MAC) addresses, and its device identifier (the Android identifier of a Fire TV, the serial number of a Roku TV).
+- Each TV you paired: its name, model, IP address, network (MAC) addresses, and its device identifier (the Android identifier of a Fire TV, the serial number of a Roku TV, a fingerprint of a Google TV's certificate).
 - A private key the plugin makes for itself the first time you pair a Fire TV. When you choose **Allow** on the TV, the TV remembers the matching public key, so your computer can control it without asking again. The private key never leaves your computer.
+- A certificate and private key the plugin makes for itself the first time you pair a Google TV. Typing the code the TV shows proves this certificate to the TV, so your computer can control it without asking again. The private key never leaves your computer.
 - What you chose for each key, for example "Volume up", or text to type.
 
-To delete this information, click **Forget** next to a TV in any key's settings, or uninstall the plugin. To also remove the plugin's access on a Fire TV, go to **Settings → My Fire TV → Developer Options** and revoke the computers allowed for ADB debugging, or turn ADB debugging off. A Roku TV keeps nothing about the plugin; its **Control by mobile apps** setting decides which devices on your network may control it.
+To delete this information, click **Forget** next to a TV in any key's settings, or uninstall the plugin. To also remove the plugin's access on a Fire TV, go to **Settings → My Fire TV → Developer Options** and revoke the computers allowed for ADB debugging, or turn ADB debugging off. On a Google TV, clearing the storage of the **Android TV Remote Service** app (Settings → Apps → System apps) removes every paired remote. A Roku TV keeps nothing about the plugin; its **Control by mobile apps** setting decides which devices on your network may control it.
 
 ## Network use
 
 The plugin communicates only with TVs on your local network:
 
-- **Search** sends standard discovery messages (SSDP) on your local network to find TVs, and asks each one whether it's a Roku TV or accepts ADB connections; or it checks the IP address you enter.
-- **Pair**, every key press and the keys' displays use ADB, the developer connection that Amazon documents for Fire TV, or on a Roku TV, Roku's documented External Control Protocol. While a key is on your Stream Deck, the plugin asks the TV for its state every few seconds (whether it's on, its volume, and which app is on screen) so the key can show it.
-- **Power on** may send a Wake-on-LAN packet on your local network.
+- **Search** sends standard discovery messages (SSDP) on your local network to find TVs, and asks each one whether it's a Roku TV or a Google TV, or accepts ADB connections; or it checks the IP address you enter.
+- **Pair**, every key press and the keys' displays use ADB, the developer connection that Amazon documents for Fire TV, on a Roku TV, Roku's documented External Control Protocol, and on a Google TV, the Android TV Remote protocol that Google's own Google TV app uses. While a key is on your Stream Deck, the plugin asks the TV for its state every few seconds (whether it's on, its volume, and which app is on screen) so the key can show it.
+- **Power on** may send a Wake-on-LAN packet on your local network. For a Google TV, the TV's network (MAC) address for this is read from your computer's own list of devices it has talked to (its ARP table).
 
 The plugin makes no connections to the internet. It contains no analytics, tracking, or advertising, and uses no server of ours.
 
