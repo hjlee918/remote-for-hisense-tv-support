@@ -1,6 +1,6 @@
 # Remote for Hisense TV
 
-Support page for **Remote for Hisense TV**, a Stream Deck plugin that controls Hisense smart TVs: remote buttons, power, volume and typing text. It works with Hisense **Fire TV** models now; Roku TV and Google TV models are planned. Hisense VIDAA models aren't supported.
+Support page for **Remote for Hisense TV**, a Stream Deck plugin that controls Hisense smart TVs: remote buttons, power, volume, typing text, and Stream Deck + dials. It works with Hisense **Fire TV** models now; Roku TV and Google TV models are planned. Hisense VIDAA models aren't supported.
 
 ## Get help
 
@@ -23,7 +23,7 @@ Please search [existing issues](../../issues) first.
 4. On the TV, tick **Always allow from this computer** and choose **Allow**.
 5. Choose what the key does. Add more keys for other actions; they all share the pairing.
 
-**More than one TV?** Click **Add TV** in any key's settings and pair it the same way. Each key then has a **Control** menu for choosing its TV; the first TV paired is the default.
+**More than one TV?** Click **Add TV** in any key's settings and pair it the same way. Each key or dial then has a **Control** menu for choosing its TV; the first TV paired is the default.
 
 ## The actions
 
@@ -32,6 +32,7 @@ Please search [existing issues](../../issues) first.
 | **Remote Button** | Any button of the TV's remote: arrows, OK, Back, Home, Menu, Settings, Search, playback, volume, mute, inputs (the input list, or HDMI 1–4), Live TV, guide, channels, color buttons, numbers and more. Can also type text into a search field. Optional **Hold** and **Double press** commands. |
 | **Power** | Power on / off, power on, or power off. A green dot shows when the TV is on. |
 | **Volume** | Volume up or down (hold to repeat), mute, or a set level. The key shows the TV's volume. |
+| **TV Dial** (Stream Deck +) | Volume, channels, navigation, playback or inputs. Turn for volume and press to mute; turn to move and press for OK; or turn through HDMI 1–4 and press to switch. The touch strip shows the volume or the input. |
 
 ## Troubleshooting
 
@@ -40,6 +41,7 @@ Please search [existing issues](../../issues) first.
 - **No question appears on the TV, or pairing fails:** wake the TV fully and try **Pair** again. If you chose **Deny** by mistake, pair again and choose **Allow**.
 - **Keys say "Pair again":** the TV no longer knows this computer, for example after a reset or after you revoked access in Developer Options. Click **Forget** and pair again.
 - **Keys say "TV is off" while the TV is on:** the TV's IP address may have changed. Reserve a fixed IP address for the TV in your router, then click **Forget** and pair again.
+- **The Channels dial does nothing:** channel up and down only work while a live TV app (antenna or a channel app) is on screen.
 - **Power on doesn't work:** some TVs can't be woken over the network once they've been off for a while. Waking also needs the computer and the TV on the same network.
 - **Windows asks whether to allow network access:** choose **Allow** so the plugin can find and control your TV on your local network.
 
